@@ -549,7 +549,7 @@ async function fetchWithRetry(
 
   throw new FlurkarteError(errorInfo.code, errorInfo.message, {
     url: String(url),
-    cause: (lastError as Error)?.cause?.message || (lastError as Error)?.message || "unknown error"
+    cause: (lastError as Error)?.message || String(lastError)
   });
 }
 
